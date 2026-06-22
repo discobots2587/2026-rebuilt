@@ -21,15 +21,6 @@ import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.AlignToHub;
-import frc.robot.commands.ShooterWithParametersCommand;
-import frc.robot.commands.BlueLeftNeutralAuto;
-import frc.robot.commands.BlueRightNeutralAuto;
-import frc.robot.commands.BlueLefNeutralClimbAuto;
-import frc.robot.commands.BLOAAuto;
-import frc.robot.commands.BROAAuto;
-import frc.robot.commands.BlueRoboAutoLAuto;
-import frc.robot.commands.BlueRoboAutoRAuto;
-import frc.robot.commands.TeleopShooterCommand;
 import frc.robot.subsystems.DriveSubsystem;
 import frc.robot.subsystems.HoodSubsystem;
 import frc.robot.subsystems.ShooterSubsystem;
@@ -58,8 +49,8 @@ public class RobotContainer {
     // The robot's subsystems
     private final DriveSubsystem m_robotDrive = new DriveSubsystem();
     private final Intake m_intake = new Intake();
-    private final ShooterSubsystem m_shooter = new ShooterSubsystem();
-    private final SpindexerSubsystem m_spindexer = new SpindexerSubsystem(m_intake);
+
+    private final SpindexerSubsystem m_spindexer = new SpindexerSubsystem();
     private final HoodSubsystem m_hood = new HoodSubsystem();
     private final ClimberSubsystem m_climber = new ClimberSubsystem();
 
@@ -67,7 +58,7 @@ public class RobotContainer {
     private SendableChooser<Command> autoChooser;
 
     //test align
-    private final AlignToHub m_AlignToHub = new AlignToHub(m_robotDrive, m_shooter);
+    //private final AlignToHub m_AlignToHub = new AlignToHub(m_robotDrive, m_shooter);
 
     // The controllers
     CommandXboxController m_driverController = new CommandXboxController(OIConstants.kDriverControllerPort);
@@ -84,12 +75,6 @@ public class RobotContainer {
         vision.setVisionMeasurementConsumer(m_robotDrive::addVisionMeasurement);
         vision.setPreciseVisionMeasurementConsumer(m_robotDrive::addPreciseVisionMeasurement);
 
-        // Enable Flywheel PID Control with default target of 0V
-        // FIXED: PID now compares applied voltage (duty cycle * 12V) against voltage target
-        // This eliminates oscillation caused by comparing RPM vs Voltage
-        // Start with kP = 0.15, tune on SmartDashboard if needed
-        m_shooter.enableFlywheelVelocityPID(0.0);
-
         // Configure the button bindings
         configureButtonBindings();
 
@@ -98,8 +83,8 @@ public class RobotContainer {
         // Registered named commands for Path Planner.
         //NamedCommands.registerCommand("Shooter", m_shooter.runShooterCommand()); //non-timer
         //NamedCommands.registerCommand("ShooterHub", m_shooter.autoShootCommand());
-        NamedCommands.registerCommand("StopShooter", m_shooter.stopShooter());
-        NamedCommands.registerCommand("Spindexer", m_spindexer.runSpindexerCommand(false).withTimeout(2.7)); //non-timer 
+        //NamedCommands.registerCommand("StopShooter", m_shooter.stopShooter());
+        NamedCommands.registerCommand("Spindexer", m_spindexer.spin().withTimeout(2.7)); //non-timer 
         NamedCommands.registerCommand("Intake", m_intake.runIntakeCommand().withTimeout(1.8)); //non-timer
         NamedCommands.registerCommand("Intake Arm Raise", m_intake.runRaiseCommand().withTimeout(1.2)); //non-timer 
         NamedCommands.registerCommand("Intake Arm Lower", m_intake.runLowerCommand().withTimeout(0.8)); //non-timer 
@@ -107,23 +92,23 @@ public class RobotContainer {
         //NamedCommands.registerCommand("Hood Down", m_hood.hoodDown().withTimeout(1));
         NamedCommands.registerCommand("Hood Up", m_hood.hoodUp().withTimeout(0.2));
         // Register preset shooter configurations for different positions
-        NamedCommands.registerCommand("ShooterHub", 
-                 new ShooterWithParametersCommand(m_shooter, m_hood, 1.0, 0.0).withTimeout(11.0)); 
+        // NamedCommands.registerCommand("ShooterHub", 
+        //          new ShooterWithParametersCommand(m_shooter, m_hood, 1.0, 0.0).withTimeout(11.0)); 
         
-        NamedCommands.registerCommand("ShooterLR", 
-                new ShooterWithParametersCommand(m_shooter, m_hood, 0.675, 0.0)); // 80% speed, 35° hood
+        // NamedCommands.registerCommand("ShooterLR", 
+        //         new ShooterWithParametersCommand(m_shooter, m_hood, 0.675, 0.0)); // 80% speed, 35° hood
         
-        NamedCommands.registerCommand("ShooterTrench", 
-                new ShooterWithParametersCommand(m_shooter, m_hood, 1.66, 0.0).withTimeout(11.0)); // 60% speed, 25° hood
+        // NamedCommands.registerCommand("ShooterTrench", 
+        //         new ShooterWithParametersCommand(m_shooter, m_hood, 1.66, 0.0).withTimeout(11.0)); // 60% speed, 25° hood
         
-        NamedCommands.registerCommand("ShooterClimb", 
-                new ShooterWithParametersCommand(m_shooter, m_hood, 0.6, 15.0)); // Close range
+        // NamedCommands.registerCommand("ShooterClimb", 
+        //         new ShooterWithParametersCommand(m_shooter, m_hood, 0.6, 15.0)); // Close range
         
-        NamedCommands.registerCommand("ShooterDepot", 
-                new ShooterWithParametersCommand(m_shooter, m_hood, 0.675, 15.0)); // Long range
+        // NamedCommands.registerCommand("ShooterDepot", 
+        //         new ShooterWithParametersCommand(m_shooter, m_hood, 0.675, 15.0)); // Long range
 
-        NamedCommands.registerCommand("ShooterSide", 
-                new ShooterWithParametersCommand(m_shooter, m_hood, 0.7, 15.0)); // Long range
+        // NamedCommands.registerCommand("ShooterSide", 
+        //         new ShooterWithParametersCommand(m_shooter, m_hood, 0.7, 15.0)); // Long range
 
         // Needs to be switched to autoRaiseCommand and autoLowerCommand so auton will use motor rotation limit rather than a timer
         NamedCommands.registerCommand("Climber", m_climber.autoRaiseCommand().withTimeout(3.0));
@@ -135,13 +120,7 @@ public class RobotContainer {
                 try {
                         autoChooser = AutoBuilder.buildAutoChooser();       
                         // Add alliance-aware autos that mirror based on alliance
-                        autoChooser.addOption("Blue Left Neutral (Auto Mirror)", new BlueLeftNeutralAuto());
-                        autoChooser.addOption("Blue Right Neutral (Auto Mirror)", new BlueRightNeutralAuto());
-                        autoChooser.addOption("Blue Left Neutral Climb (Auto Mirror)", new BlueLefNeutralClimbAuto());
-                        autoChooser.addOption("BLOA (Auto Mirror)", new BLOAAuto());
-                        autoChooser.addOption("BROA (Auto Mirror)", new BROAAuto());
-                        autoChooser.addOption("Blue Robo Auto L (Auto Mirror)", new BlueRoboAutoLAuto());
-                        autoChooser.addOption("Blue Robo Auto R (Auto Mirror)", new BlueRoboAutoRAuto());
+                
                 } catch (RuntimeException e) {
                         // If AutoBuilder wasn't configured (e.g. PathPlanner GUI/settings unavailable),
                         // fall back to a simple chooser to avoid crashing the robot program.
@@ -167,18 +146,18 @@ public class RobotContainer {
                         m_robotDrive));
 
         // Operator Left Joystick controlled flywheel speed
-        m_shooter.setDefaultCommand(
-        new RunCommand(
-                () -> {
-                // The left stick Y measure sets the flywheel speed
-                double y = m_operatorController.getLeftY();
-                if (Math.abs(y) < 0.05) {
-                        y = 0;
-                }
-                m_shooter.setFlywheelVelocity(y * 12);
-                },
-                m_shooter )
-        );
+        // m_shooter.setDefaultCommand(
+        // new RunCommand(
+        //         () -> {
+        //         // The left stick Y measure sets the flywheel speed
+        //         double y = m_operatorController.getLeftY();
+        //         if (Math.abs(y) < 0.05) {
+        //                 y = 0;
+        //         }
+        //         m_shooter.setFlywheelVelocity(y * 12);
+        //         },
+        //         m_shooter )
+        // );
 
         // ============ TELEOP SHOOTER SETUP ============
         // TODO: Uncomment once distance-to-parameter mapping is tuned
@@ -236,19 +215,19 @@ public class RobotContainer {
         m_driverController.pov(180).toggleOnTrue(m_climber.autoLowerCommand()); //New command 
 
         //Auto Align Command
-        m_driverController.pov(90).whileTrue(m_AlignToHub);
+        //m_driverController.pov(90).whileTrue(m_AlignToHub);
 
 
 
         // Operator Controller Commands
         // Shooter Commands
-        m_operatorController.y().toggleOnTrue(m_shooter.runShooterCommand()); 
-        m_operatorController.b().toggleOnTrue(m_spindexer.runSpindexerCommand(false)); //runs the spinsdexer and the indexer(feeder) 
+        //m_operatorController.y().toggleOnTrue(m_shooter.runShooterCommand()); 
+        m_operatorController.b().toggleOnTrue(m_spindexer.spin()); //runs the spinsdexer and the indexer(feeder) 
 
         // More Manual Shooter Commands
-        m_operatorController.rightBumper().toggleOnTrue(m_shooter.increaseFlywheelVoltageCommand());
-        m_operatorController.leftBumper().toggleOnTrue(m_shooter.decreaseFlywheelVoltageCommand()); 
-        m_operatorController.a().toggleOnTrue(m_shooter.runTeleOpShooterCommand());
+        // m_operatorController.rightBumper().toggleOnTrue(m_shooter.increaseFlywheelVoltageCommand());
+        // m_operatorController.leftBumper().toggleOnTrue(m_shooter.decreaseFlywheelVoltageCommand()); 
+        // m_operatorController.a().toggleOnTrue(m_shooter.runTeleOpShooterCommand());
         
         // Hood Controls
         m_operatorController.pov(0).onTrue(m_hood.hoodUp());

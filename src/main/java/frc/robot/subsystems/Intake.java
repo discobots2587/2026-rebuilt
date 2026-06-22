@@ -235,18 +235,12 @@ public class Intake extends SubsystemBase {
   //add command to raise and lower 
 
 
-private boolean isSpinnerAt(double velocity) {
-    return MathUtil.isNear(intakeMotor.getOutputCurrent(), 
-            velocity, FlywheelSetpoints.kVelocityTolerance);
-  }
 
   /** 
    * Trigger: Is the flywheel spinning at the required velocity?
    */
    
-  public final Trigger isFlywheelSpinning = new Trigger(
-      () -> isSpinnerAt(IntakeArmSetPoints.kStallCurrentThreshehold) // || flywheelEncoder.getVelocity() > FlywheelSetpoints.kShootRpm 
-  );
+
 
   public Command runLowArmCommand() {
   return this.run(

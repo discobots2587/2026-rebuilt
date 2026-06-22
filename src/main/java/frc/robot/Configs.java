@@ -88,65 +88,38 @@ public final class Configs {
 
                 climberMotorConfig.limitSwitch.reverseLimitSwitchEnabled(true).reverseLimitSwitchType(Type.kNormallyOpen);
                 climberMotorConfig.limitSwitch.forwardLimitSwitchEnabled(true).reverseLimitSwitchType(Type.kNormallyOpen);
-
         }
     }
-
-
 
 
     public static final class ShooterSubsystem {
         public static final SparkMaxConfig flywheelConfig = new SparkMaxConfig();
         public static final SparkMaxConfig flywheelFollowerConfig = new SparkMaxConfig();
         public static final SparkMaxConfig feederConfig = new SparkMaxConfig();
-        public static final SparkMaxConfig spindexerConfig = new SparkMaxConfig();
         public static final SparkMaxConfig hoodConfig = new SparkMaxConfig() ;
     
         static {
-          // Configure basic setting of the flywheel motors
+          // Configure basic setting of the flywheel motors -- might need to be inverted
           flywheelConfig
-            .inverted(true)
-            .idleMode(IdleMode.kCoast)
-        //     .closedLoopRampRate(1.0)
-            .openLoopRampRate(1.0)
-            .smartCurrentLimit(80);
-    
-          /*
-           * Configure the closed loop controller. We want to make sure we set the
-           * feedback sensor as the primary encoder.
-           */
-        //   flywheelConfig
-        //     .closedLoop
-        //       .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-        //       // Set PID values for position control
-        //       .p(0.0002)
-        //       .outputRange(-1, 1);
-    
-        //   flywheelConfig.closedLoop
-        //     .maxMotion
-        //       // Set MAXMotion parameters for MAXMotion Velocity control
-        //       .cruiseVelocity(5000)
-        //       .maxAcceleration(10000)
-        //       .allowedProfileError(1);
-    
-        //   // Constants.NeoMotorConstants.kVortexKv is in rpm/V. feedforward.kV is in V/rpm sort we take
-        //   // the reciprocol.
-        //   flywheelConfig.closedLoop
-        //     .feedForward.kV(.1);
-        //     //.feedForward.kV(nominalVoltage / Constants.NeoMotorConstants.kVortexKv);
-    
+            .closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+            .p(Constants.ShooterSubsystemConstants.kFeedP)
+            .i(Constants.ShooterSubsystemConstants.kFeedI)
+            .d(Constants.ShooterSubsystemConstants.kFeedD)
+            .velocityFF(Constants.ShooterSubsystemConstants.kFeedFF);
+            flywheelConfig.idleMode(IdleMode.kBrake).smartCurrentLimit(20);
+
           // Configure the follower flywheel motor to follow the main flywheel motor
-          flywheelFollowerConfig.apply(flywheelConfig)
-            .follow(Constants.ShooterSubsystemConstants.kFlywheelMotorCanId, true);
+          flywheelFollowerConfig.apply(flywheelConfig).follow(Constants.ShooterSubsystemConstants.kFlywheelMotorCanId, true);
 
-
-    
           // Configure basic setting of the feeder motor
           feederConfig
-            .inverted(false)
-            .idleMode(IdleMode.kCoast)
-            .openLoopRampRate(1.0)
-            .smartCurrentLimit(60);
+          .closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+          .p(Constants.ShooterSubsystemConstants.kFeedP)
+          .i(Constants.ShooterSubsystemConstants.kFeedI)
+          .d(Constants.ShooterSubsystemConstants.kFeedD)
+          .velocityFF(Constants.ShooterSubsystemConstants.kFeedFF);
+
+
           hoodConfig
             .closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
             .p(Constants.HoodSubsystemConstants.kHoodP)
@@ -155,5 +128,20 @@ public final class Configs {
             hoodConfig.idleMode(IdleMode.kBrake).smartCurrentLimit(20);
         }
       }
-
+      
+ public static final class SpindexerSubsystem{
+        public static final SparkMaxConfig spindexerConfig = new SparkMaxConfig();
+        static{
+        spindexerConfig
+        .closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+        .p(Constants.SpindexerSubsystemConstants.kSpinP)
+        .i(Constants.SpindexerSubsystemConstants.kSpinI)
+        .d(Constants.SpindexerSubsystemConstants.kSpinD)
+        .velocityFF(Constants.SpindexerSubsystemConstants.kSpinFF);
+        spindexerConfig.idleMode(IdleMode.kCoast).smartCurrentLimit(80);
+        }
+        }
 }
+
+
+

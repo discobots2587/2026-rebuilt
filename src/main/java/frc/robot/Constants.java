@@ -139,6 +139,8 @@ public final class Constants {
     public static final double kFreeSpeedRpm = 5676;
   }
 
+  //EVERYTHING BELOW IS NON-DT RELATED  
+  
   public static final class IntakeConstants {
     public static final int kIntakeMotorCanId = 55; 
     public static final int kIntakeMotorFollowerCanId = 59;
@@ -184,25 +186,31 @@ public final class Constants {
     public static final int kFeederMotorCanId = 6; // SPARK Flex CAN ID
     public static final int kFlywheelMotorCanId = 5; // SPARK Flex CAN ID (Right)
     public static final int kFlywheelFollowerMotorCanId = 7; // SPARK Flex CAN ID (Left)
-    public static final int kSpindexerCanID = 8;
 
+    //PIDF for feeder
+    public static final double kFeedP = 0.0;
+    public static final double kFeedI = 0.0;
+    public static final double kFeedD = 0.0;
+    public static final double kFeedFF = 0.0;
+
+    //target rpm
     public static final class FeederSetpoints {
-      public static final double kFeed = 0.56; //was 95%
+      public static final double kFeed = 0.0;
     }
 
+
+    //PIDF for flywheel
+    public static final double kShootP = 0.0;
+    public static final double kShootI = 0.0;
+    public static final double kShootD = 0.0;
+    public static final double kShootFF = 0.0;
+
+    //target rpm
     public static final class FlywheelSetpoints {
-      //public static final double kShootRpm = -(0.635); //was -5000 and 5676 is the max rpm  (original)
-      public static final double kShootVoltage = -7.2; // this is in volts (name is misleading since it's being used for testing) //3.6 for inside testing
-      public static final double kVoltStep = kShootVoltage*.1;
-      public static final double kVelocityTolerance = 100;
-      public static final double kStallCurrentThreshehold = 20;
-      public static final double kShootRpm = -5000;
+     public static double kShoot = 0;
+      
     }
 
-    public static final class SpindexerSetpoints {
-      public static final double kSpindex = -0.8; // adjust motor speed later
-      public static final double kSpindexVolt= -10.8;
-    }
 
     public static final class HubTarget {
       public static final double kTargetX = 0.0; //was 0.024
@@ -215,6 +223,22 @@ public final class Constants {
 
     
   }
+
+  public static final class SpindexerSubsystemConstants{
+      public static final int kSpindexerMotorCanID = 8;
+
+      public static final double kSpinP = 0.000;
+      public static final double kSpinI = 0.0;
+      public static final double kSpinD = 0.0;
+      public static final double kSpinFF = 0.008;//(1.0 / 5700.0);
+
+
+
+      public static final class SpindexerSetPoints{
+        public static double kSpinMotor = 20.0;
+      }
+
+  } 
 
   public static final class ClimberSubsystemConstants {
     public static final int kClimberMotorCanId = 60; 
