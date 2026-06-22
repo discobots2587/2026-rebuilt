@@ -3,6 +3,7 @@ package frc.robot.subsystems;
 //library imports
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Configs;
+import frc.robot.Constants;
 import frc.robot.Constants.ShooterSubsystemConstants;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
@@ -15,11 +16,11 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class ShooterSubsystem extends SubsystemBase{
 
-    private final SparkMax shooterMotor = new SparkMax(ShooterSubsystemConstants.kFeederMotorCanId, SparkMax.MotorType.kBrushless);
+    private final SparkMax shooterMotor = new SparkMax(ShooterSubsystemConstants.kFlywheelMotorCanId, SparkMax.MotorType.kBrushless);
     private RelativeEncoder shooterEncoder = shooterMotor.getEncoder();
     private SparkClosedLoopController shooterController = shooterMotor.getClosedLoopController();
 
-    private final SparkMax shooterFollowerMotor = new SparkMax(ShooterSubsystemConstants.kFeederMotorCanId, SparkMax.MotorType.kBrushless);
+    private final SparkMax shooterFollowerMotor = new SparkMax(ShooterSubsystemConstants.kFlywheelFollowerMotorCanId, SparkMax.MotorType.kBrushless);
     private RelativeEncoder shooterFollowerEncoder = shooterFollowerMotor.getEncoder();
     private SparkClosedLoopController shooterFollwerController = shooterFollowerMotor.getClosedLoopController();
 
@@ -45,8 +46,8 @@ public class ShooterSubsystem extends SubsystemBase{
 
     public Command shoot(){
         return this.startEnd(() -> {
-            this.setFeederVelocity(0);
-            this.setFlywheelVelocity(0);
+            this.setFeederVelocity(Constants.ShooterSubsystemConstants.FeederSetpoints.kFeed);
+            this.setFlywheelVelocity(Constants.ShooterSubsystemConstants.FlywheelSetpoints.kShoot);
         },() -> { this.setFeederVelocity(0);
         this.setFlywheelVelocity(0); });
     }

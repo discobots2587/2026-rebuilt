@@ -191,11 +191,11 @@ public final class Constants {
     public static final double kFeedP = 0.0;
     public static final double kFeedI = 0.0;
     public static final double kFeedD = 0.0;
-    public static final double kFeedFF = 0.0;
+    public static final double kFeedFF = 0.01;
 
     //target rpm
     public static final class FeederSetpoints {
-      public static final double kFeed = 0.0;
+      public static final double kFeed = 500.0;
     }
 
 
@@ -203,11 +203,11 @@ public final class Constants {
     public static final double kShootP = 0.0;
     public static final double kShootI = 0.0;
     public static final double kShootD = 0.0;
-    public static final double kShootFF = 0.0;
+    public static final double kShootFF = 0.1;
 
     //target rpm
     public static final class FlywheelSetpoints {
-     public static double kShoot = 0;
+     public static double kShoot = 2000.0;
       
     }
 
@@ -235,7 +235,7 @@ public final class Constants {
 
 
       public static final class SpindexerSetPoints{
-        public static double kSpinMotor = 20.0;
+        public static double kSpinMotor = -200.0;
       }
 
   } 

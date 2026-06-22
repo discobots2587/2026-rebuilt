@@ -49,7 +49,7 @@ public class RobotContainer {
     // The robot's subsystems
     private final DriveSubsystem m_robotDrive = new DriveSubsystem();
     private final Intake m_intake = new Intake();
-
+    private final ShooterSubsystem m_shooter = new ShooterSubsystem();
     private final SpindexerSubsystem m_spindexer = new SpindexerSubsystem();
     private final HoodSubsystem m_hood = new HoodSubsystem();
     private final ClimberSubsystem m_climber = new ClimberSubsystem();
@@ -221,7 +221,7 @@ public class RobotContainer {
 
         // Operator Controller Commands
         // Shooter Commands
-        //m_operatorController.y().toggleOnTrue(m_shooter.runShooterCommand()); 
+        m_operatorController.y().toggleOnTrue(m_shooter.shoot()); 
         m_operatorController.b().toggleOnTrue(m_spindexer.spin()); //runs the spinsdexer and the indexer(feeder) 
 
         // More Manual Shooter Commands
