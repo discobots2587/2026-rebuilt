@@ -191,7 +191,7 @@ public final class Constants {
     }
 
     public static final class FlywheelSetpoints {
-      public static final double kShootRPM = -2500; // this is in volts (name is misleading since it's being used for testing) //3.6 for inside testing
+      public static final double kShootRPM = -4500; // this is in volts (name is misleading since it's being used for testing) //3.6 for inside testing
       public static final double kVoltStep = .1;
       public static final double kVelocityTolerance = 100;
       public static final double kStallCurrentThreshehold = 20;

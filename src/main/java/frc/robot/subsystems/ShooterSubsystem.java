@@ -52,9 +52,9 @@ public class ShooterSubsystem extends SubsystemBase {
   private boolean flywheelPidEnabled = false;
   
   // PID gains — primary tuning is kP via SmartDashboard
-  private double pidKp  = 0.0021;  // Primary tuning parameter
-  private double pidKi  = 0.00001;   // Set to 0 for simpler control
-  private double pidKd  = 0.0013;   // Set to 0 for simpler control
+  private double pidKp  = 0.00215;  // Primary tuning parameter
+  private double pidKi  = 0.0;   // Set to 0 for simpler control
+  private double pidKd  = 0.0;   // Set to 0 for simpler control
   private double pidFF  = 0.0;   // Feedforward (optional)
   
   /** Creates a new ShooterSubsystem. */

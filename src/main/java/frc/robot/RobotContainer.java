@@ -175,7 +175,7 @@ public class RobotContainer {
                 if (Math.abs(y) < 0.05) {
                         y = 0;
                 }
-                m_shooter.setFlywheelVelocity(y * 12);
+                m_shooter.setFlywheelVelocity(y * Constants.NeoMotorConstants.kFreeSpeedRpm); //Changed to be a multiplier for RPM
                 },
                 m_shooter )
         );
