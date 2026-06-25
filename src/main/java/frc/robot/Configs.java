@@ -71,6 +71,8 @@ public final class Configs {
         static {
                 intakeMotorConfig.inverted(true).idleMode(IdleMode.kBrake).smartCurrentLimit(20); //change later
                 intakeFollowerMotorConfig.apply(intakeMotorConfig).follow(Constants.IntakeConstants.kIntakeMotorCanId, true);
+
+                
                 //intakeFollowerMotorConfig.inverted(false).idleMode(IdleMode.kBrake).smartCurrentLimit(20); //change later
                 intakeArmMotorConfig.inverted(false).idleMode(IdleMode.kCoast).smartCurrentLimit(20); //change later
                 // intakeArmFollowerMotorConfig.inverted(true).idleMode(IdleMode.kBrake).smartCurrentLimit(20); //change later
@@ -109,7 +111,7 @@ public final class Configs {
             .idleMode(IdleMode.kCoast)
         //     .closedLoopRampRate(1.0)
             .openLoopRampRate(1.0)
-            .smartCurrentLimit(80);
+            .smartCurrentLimit(40);
     
           /*
            * Configure the closed loop controller. We want to make sure we set the
@@ -146,7 +148,7 @@ public final class Configs {
             .inverted(false)
             .idleMode(IdleMode.kCoast)
             .openLoopRampRate(1.0)
-            .smartCurrentLimit(60);
+            .smartCurrentLimit(40);
           hoodConfig
             .closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
             .p(Constants.HoodSubsystemConstants.kHoodP)

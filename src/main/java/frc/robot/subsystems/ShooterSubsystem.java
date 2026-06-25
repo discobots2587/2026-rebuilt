@@ -52,9 +52,9 @@ public class ShooterSubsystem extends SubsystemBase {
   private boolean flywheelPidEnabled = false;
   
   // PID gains — primary tuning is kP via SmartDashboard
-  private double pidKp  = 0.15;  // Primary tuning parameter
-  private double pidKi  = 0.0;   // Set to 0 for simpler control
-  private double pidKd  = 0.0;   // Set to 0 for simpler control
+  private double pidKp  = 0.0021;  // Primary tuning parameter
+  private double pidKi  = 0.00001;   // Set to 0 for simpler control
+  private double pidKd  = 0.0013;   // Set to 0 for simpler control
   private double pidFF  = 0.0;   // Feedforward (optional)
   
   /** Creates a new ShooterSubsystem. */
@@ -109,7 +109,7 @@ public class ShooterSubsystem extends SubsystemBase {
   // Main Flywheel Motor Spin Data
   // Trigger: Is the flywheel spinning at the required velocity?
   public final Trigger isFlywheelSpinning = new Trigger(
-      () -> isFlywheelAt(FlywheelSetpoints.kShootVoltage) || flywheelEncoder.getVelocity() > FlywheelSetpoints.kShootVoltage
+      () -> isFlywheelAt(FlywheelSetpoints.kShootRPM) || flywheelEncoder.getVelocity() > FlywheelSetpoints.kShootRPM
   );
   // public final Trigger isFlywheelSpinningBackwards = new Trigger(
   //     () -> isFlywheelAt(-(FlywheelSetpoints.kShootRpm)) || flywheelEncoder.getVelocity() < -(FlywheelSetpoints.kShootRpm)
@@ -120,7 +120,7 @@ public class ShooterSubsystem extends SubsystemBase {
   // Flywheel Follower Motor Spin Data
   // Trigger: Is the flywheel spinning at the required velocity?
   public final Trigger isFlywheelFollowerSpinning = new Trigger(
-      () -> isFlywheelFollowerAt(FlywheelSetpoints.kShootVoltage) || flywheelFollowerEncoder.getVelocity() > FlywheelSetpoints.kShootVoltage 
+      () -> isFlywheelFollowerAt(FlywheelSetpoints.kShootRPM) || flywheelFollowerEncoder.getVelocity() > FlywheelSetpoints.kShootRPM 
   );
   // public final Trigger isFlywheelFollowerSpinningBackwards = new Trigger(
   //     () -> isFlywheelFollowerAt(-(FlywheelSetpoints.kShootRpm)) || flywheelFollowerEncoder.getVelocity() < -(FlywheelSetpoints.kShootRpm)
@@ -145,8 +145,8 @@ public class ShooterSubsystem extends SubsystemBase {
     // Only apply voltage directly if PID is DISABLED
     if (!flywheelPidEnabled) {
       // flywheelController.setSetpoint(velocity, ControlType.kMAXMotionVelocityControl);
-      flywheelController.setSetpoint(velocity, ControlType.kVoltage); //was duty cycle for percentage
-      flywheelFollowerController.setSetpoint(velocity, ControlType.kVoltage); //was duty cycle for percentage
+      flywheelController.setSetpoint(velocity, ControlType.kVelocity); //was duty cycle for percentage
+      flywheelFollowerController.setSetpoint(velocity, ControlType.kVelocity); //was duty cycle for percentage
     }
     // If PID is enabled, periodic() will handle the voltage application via the PID loop
   }
@@ -169,10 +169,14 @@ public class ShooterSubsystem extends SubsystemBase {
   public Command runFlywheelCommand() {
     return this.startEnd(
         () -> {
-          this.setFlywheelVelocity(FlywheelSetpoints.kShootVoltage);
+          flywheelController.setSetpoint(12, ControlType.kVoltage);
+          flywheelFollowerController.setSetpoint(12, ControlType.kVoltage);
+          this.setFlywheelVelocity(FlywheelSetpoints.kShootRPM);
         },
         () -> {
-          this.setFlywheelVelocity(0.0);
+          //this.setFlywheelVelocity(0.0);
+          flywheelController.setSetpoint(0, ControlType.kVoltage);
+          flywheelFollowerController.setSetpoint(0, ControlType.kVoltage);
         }).withName("Spinning Up Flywheel");
   }
 
@@ -182,7 +186,7 @@ public class ShooterSubsystem extends SubsystemBase {
             m_time.restart();
             ;
             while (!m_time.hasElapsed(6.0)){ //5 might be good 
-                setFlywheelVelocity(FlywheelSetpoints.kShootVoltage);
+                setFlywheelVelocity(FlywheelSetpoints.kShootRPM);
             }; 
             setFlywheelVelocity(0.0);
         });
@@ -214,7 +218,7 @@ public class ShooterSubsystem extends SubsystemBase {
     //  ).withName("Shooting");
 
     return this.startEnd(
-      () -> {this.setFlywheelVelocity(FlywheelSetpoints.kShootVoltage);
+      () -> {this.setFlywheelVelocity(FlywheelSetpoints.kShootRPM);
       },() -> {
         this.setFlywheelVelocity(0.0);
       }).withName("Shooting");
@@ -241,7 +245,7 @@ public double getFlywheelVoltageOffset() {
 
 public Command runTeleOpShooterCommand() {
     return this.startEnd(
-        () -> this.setFlywheelVelocity(FlywheelSetpoints.kShootVoltage + flywheelVoltOffset),
+        () -> this.setFlywheelVelocity(FlywheelSetpoints.kShootRPM + flywheelVoltOffset),
         () -> this.setFlywheelVelocity(0.0)
     ).withName("Shooting");
 }
