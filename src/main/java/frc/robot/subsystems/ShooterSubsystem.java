@@ -392,6 +392,15 @@ public Command runTeleOpShooterCommand() {
   */
 
 
+   public boolean shooterReady(){
+        if (flywheelEncoder.getVelocity() < -3300 ){
+            return true;
+        } else{
+    return false;
+        }
+    }
+
+
   @Override
   public void periodic() {
     // ───────────────────────────────────────────────────────────────────────
@@ -464,6 +473,8 @@ public Command runTeleOpShooterCommand() {
     SmartDashboard.putNumber("Shooter | Flywheel Follower | Current", flywheelFollowerMotor.getOutputCurrent());
     SmartDashboard.putNumber("Shooter | Flywheel Follower | Velocity", flywheelFollowerEncoder.getVelocity());
     SmartDashboard.putNumber("Shooter | Flywheel Follower | Voltage Offset", flywheelVoltOffset);
+    SmartDashboard.putBoolean("Shooter| Flywheel| ready",shooterReady());
+    
 
   }
 

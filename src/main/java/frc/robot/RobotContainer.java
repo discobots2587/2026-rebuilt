@@ -200,6 +200,9 @@ public class RobotContainer {
      * {@link JoystickButton}.
      */
     private void configureButtonBindings() {
+
+        int d = 0;
+
         //Driver Controller Commands
         //Makes wheels enter an X shape for defense
         m_driverController.x().whileTrue(new RunCommand(
@@ -209,18 +212,39 @@ public class RobotContainer {
         m_driverController.start().onTrue(new InstantCommand(
                 () -> m_robotDrive.zeroHeading(),
                 m_robotDrive));
-        
-        //Intake Commands
-        m_driverController.leftBumper().toggleOnTrue(m_intake.runIntakeCommand());
-        m_driverController.rightBumper().toggleOnTrue(m_intake.runOuttakeCommand());
+        if( d == 0){
+        // //Intake Commands
+         m_driverController.leftBumper().toggleOnTrue(m_intake.runIntakeCommand());
+         m_driverController.rightBumper().toggleOnTrue(m_intake.runOuttakeCommand());
+
+         // Working arm code commented for other command testing
+           m_driverController
+                   .leftTrigger(OIConstants.kTriggerButtonThreshold)
+                  .whileTrue(m_intake.runLowerCommand());
+           m_driverController
+                   .rightTrigger(OIConstants.kTriggerButtonThreshold)
+                  .whileTrue(m_intake.runRaiseCommand());
+        }
+
+ //Intake Commands for Marc
+
+ if (d == 1){
+  
+        m_driverController.rightTrigger(OIConstants.kTriggerButtonThreshold).whileTrue(m_intake.runIntakeCommand());
+        m_driverController.leftTrigger(OIConstants.kTriggerButtonThreshold).whileTrue(m_intake.runOuttakeCommand());
 
         // Working arm code commented for other command testing
           m_driverController
-                  .leftTrigger(OIConstants.kTriggerButtonThreshold)
+                  .rightBumper()
                  .whileTrue(m_intake.runLowerCommand());
           m_driverController
-                  .rightTrigger(OIConstants.kTriggerButtonThreshold)
+                  .leftBumper()
                  .whileTrue(m_intake.runRaiseCommand());
+ }
+        
+
+
+
         //test code below
         //   m_driverController
         //         .leftTrigger(OIConstants.kTriggerButtonThreshold)
