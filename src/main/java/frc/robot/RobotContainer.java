@@ -199,9 +199,10 @@ public class RobotContainer {
      * passing it to a
      * {@link JoystickButton}.
      */
+      int d = 0;
     private void configureButtonBindings() {
 
-        int d = 0;
+      
 
         //Driver Controller Commands
         //Makes wheels enter an X shape for defense
@@ -344,4 +345,8 @@ public class RobotContainer {
     public Vision getVision() {
         return vision;
     }
+
+    
+
+
 }

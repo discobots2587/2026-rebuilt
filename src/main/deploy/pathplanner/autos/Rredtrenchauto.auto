@@ -38,6 +38,12 @@
                 "data": {
                   "pathName": "rrtaGetFuel"
                 }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "Intake"
+                }
               }
             ]
           }
